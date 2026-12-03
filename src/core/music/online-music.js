@@ -150,6 +150,21 @@ export function getPlaylistSize() {
   return playlist.length;
 }
 
+/** 当前窗口在歌单里的位置，用于界面上显示「第 1-3 首 / 共 200 首」 */
+export function getWindowInfo() {
+  const total = playlist.length;
+
+  if (total === 0) {
+    return { start: 0, end: 0, total: 0 };
+  }
+
+  return {
+    start: windowStart + 1,
+    end: Math.min(windowStart + 3, total),
+    total,
+  };
+}
+
 export function isOnlineMusicReady() {
   return state === 'ready';
 }

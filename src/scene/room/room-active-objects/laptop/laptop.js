@@ -620,6 +620,8 @@ export default class Laptop extends RoomObjectAbstract {
     this._debugMenu.events.on('openLaptop', () => this._laptopInteract());
     this._debugMenu.events.on('mountAngleChanged', () => this._onMountAngleChanged());
     this._debugMenu.events.on('playMusic', (msg, musicType) => this._onDebugPlayMusic(musicType));
+    this._debugMenu.events.on('playNextSong', () => this.playNextSong());
+    this._debugMenu.events.on('playPreviousSong', () => this.playPreviousSong());
     this._debugMenu.events.on('stopMusic', () => this._onDebugStopMusic());
   }
 

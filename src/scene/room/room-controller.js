@@ -599,6 +599,25 @@ export default class RoomController {
           this.onIntroSkip();
         }
       }
+
+      // 播放器快捷键：F7 上一首 / F8 播放暂停 / F9 下一首
+      if (e.key === "F7" || e.key === "F8" || e.key === "F9") {
+        const laptop = this._roomActiveObject[ROOM_OBJECT_TYPE.Laptop];
+
+        if (!laptop) {
+          return;
+        }
+
+        e.preventDefault();
+
+        if (e.key === "F7") {
+          laptop.playPreviousSong();
+        } else if (e.key === "F9") {
+          laptop.playNextSong();
+        } else {
+          laptop.playPauseCurrentMusic();
+        }
+      }
     });
   }
 

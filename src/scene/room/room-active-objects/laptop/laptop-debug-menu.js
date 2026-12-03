@@ -168,6 +168,14 @@ export default class LaptopDebugMenu extends RoomObjectDebugAbstract {
     this._debugFolder.addButton({
       title: '停止音乐',
     }).on('click', () => this.events.post('stopMusic'));
+
+    this._debugFolder.addButton({
+      title: '上一首（歌单滑窗）',
+    }).on('click', () => this.events.post('playPreviousSong'));
+
+    this._debugFolder.addButton({
+      title: '下一首（歌单滑窗）',
+    }).on('click', () => this.events.post('playNextSong'));
   }
 
   _updateMusicName(dt) {

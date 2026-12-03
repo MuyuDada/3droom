@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import Loader from '../../../../../core/loader';
+import { getWindowInfo } from '../../../../../core/music/online-music';
 import { LAPTOP_SCREEN_MUSIC_PARTS } from './laptop-data';
 
 /**
@@ -269,6 +270,20 @@ export default class LaptopMusicUI {
     ctx.fillText(tagText, 75, 191.5);
     ctx.restore();
     ctx.textBaseline = 'top';
+
+    // 歌单窗口提示：让「只有三格」这件事变得可理解
+    const windowInfo = getWindowInfo();
+
+    if (windowInfo.total > 0) {
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      ctx.font = `7px ${FONT}`;
+      ctx.fillText(`第 ${windowInfo.start}-${windowInfo.end} 首 / 共 ${windowInfo.total} 首`, 75, 208);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.3)';
+      ctx.font = `6.5px ${FONT}`;
+      ctx.fillText('F7 / F9 切歌', 75, 221);
+    }
 
     // ---- 底部播放条 ----
     this._drawCover(ctx, current, 12, 288, 28, 5);
