@@ -24,12 +24,13 @@ const MONITOR_ARM_MOUNT_CONFIG = {
   },
 }
 
+// 图标 -> 打开的地址。key 沿用原工程命名，实际语义见右侧注释。
 const MONITOR_LINKS_CONFIG = {
-  showreel: PROFILE.bilibili,
-  gameBoy: PROFILE.projects.vgnKeyboardBattery,
-  crazyPumpkin: PROFILE.projects.smartNotes,
-  cubeScape: PROFILE.projects.widget,
-  hexCastle: PROFILE.projects.firefly,
+  showreel: PROFILE.bilibili,      // 播放宣传片时右下角胶囊（原视频）
+  gameBoy: PROFILE.blogArchive,     // 「文章」图标
+  crazyPumpkin: PROFILE.blogProjects, // 「项目」图标
+  cubeScape: PROFILE.blogGallery,   // 「相册」图标
+  hexCastle: PROFILE.blogAbout,     // 「关于」图标
 }
 
 const MONITOR_BUTTONS_CONFIG = {
@@ -40,42 +41,42 @@ const MONITOR_BUTTONS_CONFIG = {
         position: new THREE.Vector2(-0.495, 0.27),
         size: new THREE.Vector2(0.332, 0.332),
       },
-      textureName: 'screens/monitor/showreel-icon',
+      textureName: 'screens/monitor/tile-video',
     },
     [MONITOR_PART_TYPE.MonitorScreenTransferItIcon]: {
       area: {
         position: new THREE.Vector2(-0.06, 0.27),
         size: new THREE.Vector2(0.332, 0.332),
       },
-      textureName: 'screens/monitor/game-transfer-it-icon',
+      textureName: 'screens/monitor/tile-game',
     },
     [MONITOR_PART_TYPE.MonitorScreenGameBoyIcon]: {
       area: {
         position: new THREE.Vector2(0.363, 0.27),
         size: new THREE.Vector2(0.332, 0.332),
       },
-      textureName: 'screens/monitor/game-boy-icon',
+      textureName: 'screens/monitor/tile-archive',
     },
     [MONITOR_PART_TYPE.MonitorScreenCrazyPumpkinIcon]: {
       area: {
         position: new THREE.Vector2(-0.495, -0.17),
         size: new THREE.Vector2(0.332, 0.332),
       },
-      textureName: 'screens/monitor/crazy-pumpkin-icon',
+      textureName: 'screens/monitor/tile-projects',
     },
     [MONITOR_PART_TYPE.MonitorScreenCubeScapeIcon]: {
       area: {
         position: new THREE.Vector2(-0.06, -0.17),
         size: new THREE.Vector2(0.332, 0.332),
       },
-      textureName: 'screens/monitor/cubescape-icon',
+      textureName: 'screens/monitor/tile-gallery',
     },
     [MONITOR_PART_TYPE.MonitorScreenHexCastleIcon]: {
       area: {
         position: new THREE.Vector2(0.363, -0.17),
         size: new THREE.Vector2(0.332, 0.332),
       },
-      textureName: 'screens/monitor/hexcastle-icon',
+      textureName: 'screens/monitor/tile-about',
     },
     [MONITOR_PART_TYPE.MonitorScreenCloseIcon]: {
       area: {
@@ -89,7 +90,7 @@ const MONITOR_BUTTONS_CONFIG = {
         position: new THREE.Vector2(1.367, -0.745),
         size: new THREE.Vector2(0.182, 0.122),
       },
-      textureName: 'screens/monitor/youtube-logo',
+      textureName: 'screens/monitor/video-link',
     },
   },
 }

@@ -766,6 +766,11 @@ export default class Monitor extends RoomObjectAbstract {
         vertexShader: sparkleVertexShader,
         fragmentShader: sparkleFragmentShader,
       });
+
+      // 「原视频」胶囊是带透明背景的 PNG，需要开启混合
+      if (partType === MONITOR_PART_TYPE.MonitorScreenYoutubeLogo) {
+        part.material.transparent = true;
+      }
     });
 
     this._parts[MONITOR_PART_TYPE.MonitorScreenCloseIcon].visible = false;

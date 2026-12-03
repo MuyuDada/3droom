@@ -26,16 +26,16 @@ const textures = [
 
   // monitor
   'screens/monitor/monitor-screen.jpg',
-  'screens/monitor/showreel-icon.jpg',
-  'screens/monitor/game-transfer-it-icon.jpg',
-  'screens/monitor/game-boy-icon.jpg',
-  'screens/monitor/crazy-pumpkin-icon.jpg',
-  'screens/monitor/cubescape-icon.jpg',
-  'screens/monitor/hexcastle-icon.jpg',
+  'screens/monitor/tile-video.jpg',
+  'screens/monitor/tile-game.jpg',
+  'screens/monitor/tile-archive.jpg',
+  'screens/monitor/tile-projects.jpg',
+  'screens/monitor/tile-gallery.jpg',
+  'screens/monitor/tile-about.jpg',
   'screens/monitor/cv-icon.jpg',
   'screens/monitor/volume.png',
   'screens/monitor/volume-muted.png',
-  'screens/monitor/youtube-logo.jpg',
+  'screens/monitor/video-link.png',
   'screens/cursor.png',
   'close-icon.png',
 

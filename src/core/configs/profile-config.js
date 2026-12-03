@@ -4,6 +4,8 @@
  * 站内所有出现姓名、头衔、社交链接、简历 PDF 的地方都读这里，
  * 想换成自己的信息只需要改这一个文件，不用再去翻各个对象目录。
  */
+const BLOG = 'https://muyudada.dpdns.org';
+
 const PROFILE = {
   // 名字
   name: 'MuyuDada',
@@ -16,7 +18,11 @@ const PROFILE = {
   bio: '永远相信美好的事情即将发生',
 
   // 链接
-  blog: 'https://muyudada.dpdns.org/',
+  blog: `${BLOG}/`,
+  blogArchive: `${BLOG}/archive/`,
+  blogProjects: `${BLOG}/projects/`,
+  blogGallery: `${BLOG}/gallery/`,
+  blogAbout: `${BLOG}/about/`,
   github: 'https://github.com/MuyuDada',
   gitee: 'https://gitee.com/muyudada',
   bilibili: 'https://space.bilibili.com/349764263',

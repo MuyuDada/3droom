@@ -56,29 +56,39 @@ export default class Calendar extends RoomInactiveObjectAbstract {
   _drawCalendar() {
     const date = new Date();
     const day = date.getDate();
-    const month = date.toLocaleString('en-us', { month: 'long' });
+    const month = date.getMonth() + 1;
     const year = date.getFullYear();
+    const weekday = CALENDAR_CONFIG.weekdays[date.getDay()];
 
     const context = this._bitmap.getContext('2d');
     context.clearRect(0, 0, this._bitmap.width, this._bitmap.height);
 
+    // 画布分辨率可能被调高，字号按比例放大，保证排版不变
+    const scale = CALENDAR_CONFIG.canvasResolution / CALENDAR_CONFIG.baseResolution;
+    const width = this._bitmap.width;
+    const height = this._bitmap.height;
+
     context.textAlign = 'center';
     context.textBaseline = 'middle';
     context.fillStyle = CALENDAR_CONFIG.textColor;
+    context.font = `${CALENDAR_CONFIG.fonts.month * scale}px ${CALENDAR_CONFIG.fontFamily}`;
+    context.fillText(`${month} 月`, width * 0.5, height * 0.14);
 
-    context.font = `12px Arial`;
-    context.fillText(month, this._bitmap.width * 0.5, this._bitmap.height * 0.18);
+    context.font = `bold ${CALENDAR_CONFIG.fonts.day * scale}px ${CALENDAR_CONFIG.fontFamily}`;
+    context.fillText(`${day}`, width * 0.5, height * 0.44);
 
-    context.font = `50px Arial`;
-    context.fillText(`${day}`, this._bitmap.width * 0.5, this._bitmap.height * 0.53);
+    context.font = `${CALENDAR_CONFIG.fonts.weekday * scale}px ${CALENDAR_CONFIG.fontFamily}`;
+    context.fillText(weekday, width * 0.5, height * 0.68);
 
     context.beginPath();
-    context.moveTo(this._bitmap.width * 0.1, this._bitmap.height * 0.8);
-    context.lineTo(this._bitmap.width * 0.9, this._bitmap.height * 0.8);
+    context.lineWidth = 1 * scale;
+    context.strokeStyle = CALENDAR_CONFIG.textColor;
+    context.moveTo(width * 0.12, height * 0.79);
+    context.lineTo(width * 0.88, height * 0.79);
     context.stroke();
 
-    context.font = `11px Arial`;
-    context.fillText(`${year}`, this._bitmap.width * 0.5, this._bitmap.height * 0.9);
+    context.font = `${CALENDAR_CONFIG.fonts.year * scale}px ${CALENDAR_CONFIG.fontFamily}`;
+    context.fillText(`${year} 年`, width * 0.5, height * 0.885);
 
     this._bitmapTexture.needsUpdate = true;
   }

@@ -20,5 +20,7 @@ void main()
   float distance = abs(position - uLineMovingWidth * 0.5);
   float line = smoothstep((uLineMovingWidth * 0.5 - uLineThickness) - uBlurAmount, (uLineMovingWidth * 0.5 - uLineThickness) + uBlurAmount, distance);
 
-  gl_FragColor = mix(texture2D(uTexture, vUv) * vec4(uColor, 1.0), vec4(uSparkleColor, 1.0), line);
+  vec4 texel = texture2D(uTexture, vUv);
+  // 贴图带 alpha 时保留透明度（不透明贴图 alpha 恒为 1，效果与原来一致）
+  gl_FragColor = mix(vec4(texel.rgb * uColor, texel.a), vec4(uSparkleColor, texel.a), line);
 }
