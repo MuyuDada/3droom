@@ -17,7 +17,13 @@ import SCENE_CONFIG from '../../../../core/configs/scene-config';
 import mixTexturesVertexShader from '../../shared/mix-three-textures-shaders/mix-three-textures-vertex.glsl';
 import mixTexturesFragmentShader from '../../shared/mix-three-textures-shaders/mix-three-textures-fragment.glsl';
 import LaptopMusicUI from './data/laptop-music-ui';
-import { getOnlineTrackList, loadOnlineMusic, onOnlineMusicReady } from '../../../../core/music/online-music';
+import {
+  getOnlineTrackList,
+  isOnlineMusicReady,
+  loadOnlineMusic,
+  onOnlineMusicUpdate,
+  shiftMusicWindow,
+} from '../../../../core/music/online-music';
 
 export default class Laptop extends RoomObjectAbstract {
   constructor(meshesGroup, roomObjectType, audioListener) {
@@ -200,9 +206,29 @@ export default class Laptop extends RoomObjectAbstract {
   }
 
   onSongEnded() {
+    if (isOnlineMusicReady()) {
+      this._playPlaylistStep(1);
+      return;
+    }
+
     const nextMusicType = this._getNextMusicType();
     const partType = this._getPartTypeByMusicType(nextMusicType);
     this._switchMusic(partType);
+  }
+
+  /** 歌单滑窗一格，然后从第一格开始播 */
+  async _playPlaylistStep(delta) {
+    const shifted = await shiftMusicWindow(delta);
+
+    if (!shifted) {
+      const nextMusicType = this._getNextMusicType();
+      this._switchMusic(this._getPartTypeByMusicType(nextMusicType));
+      return;
+    }
+
+    // 先清掉当前状态，避免被当成「同一首歌的暂停/继续」
+    LAPTOP_CONFIG.currentMusicType = null;
+    this._switchMusic(LAPTOP_SCREEN_MUSIC_PARTS[0]);
   }
 
   playSong(musicType) {
@@ -211,6 +237,11 @@ export default class Laptop extends RoomObjectAbstract {
   }
 
   playNextSong() {
+    if (isOnlineMusicReady()) {
+      this._playPlaylistStep(1);
+      return;
+    }
+
     this._currentMusicIndex += 1;
 
     if (this._currentMusicIndex >= MUSIC_ORDER.length) {
@@ -223,6 +254,11 @@ export default class Laptop extends RoomObjectAbstract {
   }
 
   playPreviousSong() {
+    if (isOnlineMusicReady()) {
+      this._playPlaylistStep(-1);
+      return;
+    }
+
     this._currentMusicIndex -= 1;
 
     if (this._currentMusicIndex < 0) {
@@ -509,12 +545,34 @@ export default class Laptop extends RoomObjectAbstract {
       duration: 0,
     }));
 
-    onOnlineMusicReady(() => {
+    const applyTracks = () => {
       const onlineTracks = getOnlineTrackList(slotTypes);
       musicUI.setTracks(onlineTracks.map((track, index) => track || localTracks[index]));
       musicUI.applyRowTextures();
-      LAPTOP_SCREEN_MUSIC_PARTS.forEach((partType) => this._setPartTexturePause(partType));
-    });
+
+      // 保持正在播放的那一格的播放态贴图
+      LAPTOP_SCREEN_MUSIC_PARTS.forEach((partType) => {
+        const musicType = LAPTOP_SCREEN_MUSIC_CONFIG.buttons[partType].musicType;
+
+        if (LAPTOP_CONFIG.currentMusicType === musicType) {
+          this._setPartTexturePlaying(partType);
+        } else {
+          this._setPartTexturePause(partType);
+        }
+      });
+
+      const currentIndex = LAPTOP_SCREEN_MUSIC_PARTS.findIndex(
+        (partType) => LAPTOP_SCREEN_MUSIC_CONFIG.buttons[partType].musicType === LAPTOP_CONFIG.currentMusicType,
+      );
+      musicUI.setCurrent(LAPTOP_CONFIG.currentMusicType ? currentIndex : -1,
+        Boolean(LAPTOP_CONFIG.currentMusicType));
+    };
+
+    onOnlineMusicUpdate(applyTracks);
+
+    if (isOnlineMusicReady()) {
+      applyTracks();
+    }
 
     loadOnlineMusic(slotTypes);
   }

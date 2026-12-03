@@ -57,6 +57,16 @@ export default class Speakers extends RoomObjectAbstract {
   }
 
   playMusic(musicType) {
+    // 这一格换了歌（在线歌单滑窗后 url 变了），需要重新载入而不是切换播放状态
+    const track = getOnlineTrack(musicType);
+    const trackUrl = track ? track.url : null;
+
+    if (this._loadedTrackUrl !== trackUrl) {
+      this.changeMusic(musicType);
+      this._music.play();
+      return;
+    }
+
     if (this._currentMusicType === musicType) {
       if (this._music.isPlaying) {
         this._music.pause();
@@ -360,6 +370,7 @@ export default class Speakers extends RoomObjectAbstract {
     // 在线音轨优先，取不到时退回本地 mp3
     const onlineTrack = getOnlineTrack(this._currentMusicType);
     const onlineBuffer = onlineTrack && onlineTrack.buffer;
+    this._loadedTrackUrl = onlineTrack ? onlineTrack.url : null;
     this._music.setBuffer(onlineBuffer || Loader.assets[musicName]);
 
     this.events.post('onMusicChanged', this._currentMusicType, this._music.buffer.duration);

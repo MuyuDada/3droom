@@ -10,8 +10,8 @@ const METING_CONFIG = {
   server: 'netease',
   type: 'playlist',
   id: '3778678',
-  // 笔记本上的三个格子分别取歌单里的第几首（从 0 开始）
-  slots: [0, 1, 2],
+  // 从歌单第几首开始（之后按 3 首一屏滑动，整张歌单都能听到）
+  startIndex: 0,
 };
 
 export default METING_CONFIG;
