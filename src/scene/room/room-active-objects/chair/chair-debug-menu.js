@@ -37,7 +37,7 @@ export default class ChairDebugMenu extends RoomObjectDebugAbstract {
 
   _init() {
     this._seatSpeedController = this._debugFolder.addInput(CHAIR_CONFIG.seatRotation, 'speed', {
-      label: 'Rotation speed',
+      label: '旋转速度',
       min: 0,
       max: 100,
       disabled: true,
@@ -45,35 +45,35 @@ export default class ChairDebugMenu extends RoomObjectDebugAbstract {
     this._seatSpeedController.customDisabled = true;
 
     this._seatRotationDirectionController = this._debugFolder.addInput(CHAIR_CONFIG.seatRotation, 'direction', {
-      label: 'Rotation direction',
+      label: '旋转方向',
       disabled: true,
     });
     this._seatRotationDirectionController.customDisabled = true;
 
     this._debugFolder.addButton({
-      title: 'Rotate seat',
+      title: '旋转座垫',
     }).on('click', () => this.events.post('rotate'));
 
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(CHAIR_CONFIG.seatRotation, 'showSeatHelper', {
-      label: 'Helpers',
+      label: '辅助显示',
     }).on('change', () => this.events.post('onShowSeatHelper'));
 
     this._debugFolder.addInput(CHAIR_CONFIG.seatRotation, 'impulse', {
-      label: 'Impulse',
+      label: '冲量',
       min: 2,
       max: 30,
     });
 
     this._debugFolder.addInput(CHAIR_CONFIG.seatRotation, 'maxSpeed', {
-      label: 'Max speed',
+      label: '最大速度',
       min: 5,
       max: 100,
     });
 
     this._debugFolder.addInput(CHAIR_CONFIG.seatRotation, 'speedDecrease', {
-      label: 'Fading',
+      label: '渐隐',
       min: 0,
       max: 10,
     });
@@ -81,29 +81,29 @@ export default class ChairDebugMenu extends RoomObjectDebugAbstract {
     this._debugFolder.addSeparator();
 
     this._chairMovementStateController = this._debugFolder.addInput(this._movementState, 'value', {
-      label: 'State',
+      label: '状态',
       disabled: true,
     });
     this._chairMovementStateController.customDisabled = true;
 
     this._debugFolder.addButton({
-      title: 'Move to start position',
+      title: '回到初始位置',
     }).on('click', () => this.events.post('moveChairToStartPosition'));
 
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(CHAIR_CONFIG.chairMoving, 'showMovingArea', {
-      label: 'Helpers',
+      label: '辅助显示',
     }).on('change', () => this.events.post('onShowMovingArea'));
 
     this._debugFolder.addInput(CHAIR_CONFIG.chairMoving, 'lerpSpeed', {
-      label: 'Position lerp alpha',
+      label: '位置插值系数',
       min: 0.01,
       max: 1,
     });
 
     this._debugFolder.addInput(CHAIR_CONFIG.chairMoving, 'bouncingCoefficient', {
-      label: 'Bouncing coefficient',
+      label: '回弹系数',
       min: 1,
       max: 2,
     });

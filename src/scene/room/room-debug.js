@@ -97,7 +97,7 @@ export default class RoomDebug {
   }
 
   updateHighlightActiveObjectsButton() {
-    const title = this._isActiveObjectsHighlighted ? 'Hide highlight of active objects' : 'Highlight active objects';
+    const title = this._isActiveObjectsHighlighted ? '取消高亮' : '高亮可交互物件';
     this._highlightActiveObjectsButton.title = title;
   }
 
@@ -107,7 +107,7 @@ export default class RoomDebug {
   }
 
   updateIntroButton() {
-    const title = INTRO_CONFIG.active ? 'Stop intro' : 'Show intro';
+    const title = INTRO_CONFIG.active ? '停止开场' : '播放开场';
     this._introButton.title = title;
   }
 
@@ -154,7 +154,7 @@ export default class RoomDebug {
   _initTheatreJsDebug() {
     if (THEATRE_JS_CONFIG.studioEnabled) {
       this._reserveCameraButton = GUIHelper.getGui().addButton({
-        title: 'Switch to reserve camera',
+        title: '切到备用机位',
       }).on('click', () => {
         this.events.post('onSwitchToReserveCamera');
       });
@@ -163,18 +163,18 @@ export default class RoomDebug {
 
   _initSettingsFolder() {
     this._roomFolder = GUIHelper.getGui().addFolder({
-      title: 'Settings',
+      title: '设置',
       expanded: DEBUG_MENU_START_STATE.Settings,
     });
   }
 
   _initGeneralDebug() {
     const generalFolder = this._roomFolder.addFolder({
-      title: 'General',
+      title: '通用',
       expanded: DEBUG_MENU_START_STATE.General,
     });
 
-    // generalFolder.addInput(DEBUG_CONFIG, 'wireframe', { label: 'Wireframe' })
+    // generalFolder.addInput(DEBUG_CONFIG, 'wireframe', { label: '线框' })
     //   .on('change', (wireframeState) => {
     //     if (wireframeState.value) {
     //       this._scene.overrideMaterial = new THREE.MeshBasicMaterial({
@@ -187,7 +187,7 @@ export default class RoomDebug {
     //   });
 
     generalFolder.addInput(DEBUG_CONFIG, 'fpsMeter', {
-      label: 'FPS Meter',
+      label: '帧率显示',
     }).on('change', () => {
       this.events.post('fpsMeterChanged');
     });
@@ -195,25 +195,25 @@ export default class RoomDebug {
     SCENE_CONFIG.outlinePass.enabled = !SCENE_CONFIG.isMobile;
 
     generalFolder.addInput(SCENE_CONFIG.outlinePass, 'enabled', {
-      label: 'Outline',
+      label: '描边',
       disabled: SCENE_CONFIG.isMobile,
     });
   }
 
   _initSoundsDebug() {
     const soundFolder = this._roomFolder.addFolder({
-      title: 'Sound',
+      title: '声音',
       expanded: DEBUG_MENU_START_STATE.Sound,
     });
 
     this._soundsEnabledController = soundFolder.addInput(SOUNDS_CONFIG, 'enabled', {
-      label: 'Sound',
+      label: '声音',
     }).on('change', () => {
       this.events.post('soundsEnabledChanged');
     });
 
     this._soundsVolumeController = soundFolder.addInput(SOUNDS_CONFIG, 'volume', {
-      label: 'Volume',
+      label: '音量',
       min: 0,
       max: 1,
       step: 0.1,
@@ -225,7 +225,7 @@ export default class RoomDebug {
     soundFolder.addSeparator();
 
     soundFolder.addInput(SOUNDS_CONFIG, 'debugHelpers', {
-      label: 'Sound helpers',
+      label: '音效辅助',
     }).on('change', () => {
       this.events.post('debugHelpersChanged');
     });
@@ -233,30 +233,30 @@ export default class RoomDebug {
 
   _initCameraDebug() {
     const cameraFolder = this._roomFolder.addFolder({
-      title: 'Camera',
+      title: '镜头',
       expanded: DEBUG_MENU_START_STATE.Camera,
     });
 
     this._cameraModeController = cameraFolder.addInput(CAMERA_CONFIG, 'mode', {
-      label: 'Mode',
+      label: '模式',
       disabled: true,
     });
     this._cameraModeController.customDisabled = true;
 
     this._monitorFocusButton = cameraFolder.addButton({
-      title: 'Focus monitor',
+      title: '聚焦显示器',
     }).on('click', () => {
       this.events.post('onMonitorFocus');
     });
 
     this._keyboardFocusButton = cameraFolder.addButton({
-      title: 'Focus keyboard',
+      title: '聚焦键盘',
     }).on('click', () => {
       this.events.post('onKeyboardFocus');
     });
 
     this._exitFocusModeButton = cameraFolder.addButton({
-      title: 'Exit focus mode',
+      title: '退出聚焦',
       disabled: true,
     }).on('click', () => {
       this.events.post('onExitFocusMode');
@@ -265,7 +265,7 @@ export default class RoomDebug {
     cameraFolder.addSeparator();
 
     this._startCameraPositionButton = cameraFolder.addButton({
-      title: 'Set start position',
+      title: '回到初始视角',
     }).on('click', () => {
       this.events.post('onRoomFocus');
     });
@@ -273,12 +273,12 @@ export default class RoomDebug {
 
   _initIntroDebug() {
     const introFolder = this._roomFolder.addFolder({
-      title: 'Intro',
+      title: '开场',
       expanded: DEBUG_MENU_START_STATE.Intro,
     });
 
     this._introTimeController = introFolder.addInput(THEATRE_JS_CONFIG, 'sequencePosition', {
-      label: 'Time',
+      label: '进度',
       min: 0,
       max: 30,
       disabled: true,
@@ -286,7 +286,7 @@ export default class RoomDebug {
     this._introTimeController.customDisabled = true;
 
     this._introButton = introFolder.addButton({
-      title: 'Show intro',
+      title: '播放开场',
     }).on('click', () => {
       this.events.post('onShowIntro');
     });
@@ -294,7 +294,7 @@ export default class RoomDebug {
     introFolder.addSeparator();
 
     introFolder.addInput(THEATRE_JS_CONFIG, 'rate', {
-      label: 'Rate',
+      label: '速度',
       min: 0.3,
       max: 3,
     });
@@ -302,18 +302,18 @@ export default class RoomDebug {
 
   _initActiveObjectsShowFolder() {
     // const activeObjectsInteractionFolder = this._roomFolder.addFolder({
-    //   title: 'Active objects',
+    //   title: '可交互物件',
     //   expanded: DEBUG_MENU_START_STATE.ActiveObjects,
     // });
 
     this._highlightActiveObjectsButton = this._roomFolder.addButton({
-      title: 'Highlight active objects',
+      title: '高亮可交互物件',
     }).on('click', () => {
       this.highlightAllActiveObjects();
     });
 
     this._interactWithAllObjectsButton = this._roomFolder.addButton({
-      title: 'Interact with all objects',
+      title: '所有物件互动一次',
     }).on('click', () => {
       this.events.post('allObjectsInteraction');
     });
@@ -321,12 +321,12 @@ export default class RoomDebug {
 
   _initActiveRoomObjectsFolder() {
     const roomObjectsFolder = GUIHelper.getGui().addFolder({
-      title: 'Active objects',
+      title: '可交互物件',
       expanded: DEBUG_MENU_START_STATE.ActiveRoomObjects,
     });
 
     roomObjectsFolder.addInput(ROOM_CONFIG, 'autoOpenActiveDebugFolder', {
-      label: 'Auto open ↓',
+      label: '自动展开 ↓',
     });
   }
 }

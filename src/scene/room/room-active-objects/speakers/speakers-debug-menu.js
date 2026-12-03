@@ -17,7 +17,7 @@ export default class SpeakersDebugMenu extends RoomObjectDebugAbstract {
 
   updatePowerStatus(powerStatus) {
     this._powerStatus.value = powerStatus;
-    this._powerButton.title = this._powerStatus.value === SPEAKERS_POWER_STATUS.On ? 'Turn off' : 'Turn on';
+    this._powerButton.title = this._powerStatus.value === SPEAKERS_POWER_STATUS.On ? '关闭' : 'Turn on';
     this._powerStatusController.refresh();
   }
 
@@ -28,13 +28,13 @@ export default class SpeakersDebugMenu extends RoomObjectDebugAbstract {
 
   _initSpeakersDebug() {
     this._powerStatusController = this._debugFolder.addInput(this._powerStatus, 'value', {
-      label: 'Power',
+      label: '电源',
       disabled: true,
     });
     this._powerStatusController.customDisabled = true;
 
     this._powerButton = this._debugFolder.addButton({
-      title: 'Turn on',
+      title: '打开',
     }).on('click', () => this.events.post('switch'));
 
     this.updatePowerStatus(this._powerStatus.value);
@@ -42,7 +42,7 @@ export default class SpeakersDebugMenu extends RoomObjectDebugAbstract {
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(SPEAKERS_CONFIG, 'volume', {
-      label: 'Volume',
+      label: '音量',
       min: 0,
       max: 1,
     }).on('change', () => this.events.post('onVolumeChanged'));
@@ -52,13 +52,13 @@ export default class SpeakersDebugMenu extends RoomObjectDebugAbstract {
 
   _initParticlesDebug() {
     this._debugFolder.addInput(SOUND_PARTICLES_CONFIG, 'size', {
-      label: 'Particles size',
+      label: '粒子大小',
       min: 1,
       max: 200,
     }).on('change', () => this.events.post('onParticlesSizeChanged'));
 
     this._debugFolder.addInput(SOUND_PARTICLES_CONFIG, 'amplitudeCoefficient', {
-      label: 'Amplitude',
+      label: '振幅',
       min: 0.1,
       max: 30,
     });
@@ -66,40 +66,40 @@ export default class SpeakersDebugMenu extends RoomObjectDebugAbstract {
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(SOUND_PARTICLES_CONFIG.circles, 'circlesCount', {
-      label: 'Circles',
+      label: '圆环',
       min: 1,
       max: 32,
       step: 1,
     });
 
     this._debugFolder.addInput(SOUND_PARTICLES_CONFIG.circles, 'startParticlesCount', {
-      label: 'First circle',
+      label: '首圈',
       min: 1,
       max: 30,
       step: 1,
     });
 
     this._debugFolder.addInput(SOUND_PARTICLES_CONFIG.circles, 'particlesIncrement', {
-      label: 'Particles increment',
+      label: '粒子增量',
       min: 1,
       max: 20,
       step: 1,
     });
 
     this._debugFolder.addInput(SOUND_PARTICLES_CONFIG.circles, 'startRadius', {
-      label: 'First radius',
+      label: '起始半径',
       min: 0.01,
       max: 1,
     });
 
     this._debugFolder.addInput(SOUND_PARTICLES_CONFIG.circles, 'radiusIncrement', {
-      label: 'Radius increment',
+      label: '半径增量',
       min: 0.01,
       max: 0.5,
     });
 
     this._debugFolder.addButton({
-      title: 'Recreate particles',
+      title: '重建粒子',
     }).on('click', () => this.events.post('onRecreateParticles'));
   }
 }

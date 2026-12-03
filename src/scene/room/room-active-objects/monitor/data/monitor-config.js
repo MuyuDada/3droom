@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { MONITOR_PART_TYPE } from "./monitor-data";
+import PROFILE from '../../../../../core/configs/profile-config';
 
 const MONITOR_CONFIG = {
   showDebugButtons: false,
@@ -24,11 +25,11 @@ const MONITOR_ARM_MOUNT_CONFIG = {
 }
 
 const MONITOR_LINKS_CONFIG = {
-  showreel: 'https://www.youtube.com/watch?v=HmZ_MUd3zJY',
-  gameBoy: 'https://gameboy.andriibabintsev.com/',
-  crazyPumpkin: 'https://crazy-pumpkin.andriibabintsev.com/',
-  cubeScape: 'https://cubescape.andriibabintsev.com/',
-  hexCastle: 'https://hexcastle.andriibabintsev.com/',
+  showreel: PROFILE.bilibili,
+  gameBoy: PROFILE.projects.vgnKeyboardBattery,
+  crazyPumpkin: PROFILE.projects.smartNotes,
+  cubeScape: PROFILE.projects.widget,
+  hexCastle: PROFILE.projects.firefly,
 }
 
 const MONITOR_BUTTONS_CONFIG = {

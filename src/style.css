@@ -211,3 +211,20 @@ body
     width: 1000px;
   }
 }
+
+/* ---------- 中文文案适配 ---------- */
+/* 中文字形比英文宽，按钮内的文字不能按英文单词换行，否则会一字一行 */
+.show-intro-button-text,
+.skip-button,
+.enable-music-text,
+.developer-name,
+.developer-occupation
+{
+  white-space: nowrap;
+  font-family: Arial, "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+
+.developer-name
+{
+  letter-spacing: 2px;
+}

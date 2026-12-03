@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import RoomObjectAbstract from '../room-object.abstract';
 import { GITHUB_PARTS, LINKEDIN_PARTS, SOCIAL_NETWORK_LOGOS_PART_TYPE } from './social-network-logos-data';
 import SCENE_CONFIG from '../../../../core/configs/scene-config';
+import PROFILE from '../../../../core/configs/profile-config';
 
 export default class SocialNetworkLogos extends RoomObjectAbstract {
   constructor(meshesGroup, roomObjectType, audioListener) {
@@ -21,20 +22,20 @@ export default class SocialNetworkLogos extends RoomObjectAbstract {
     if (partType === SOCIAL_NETWORK_LOGOS_PART_TYPE.GithubFront) {
       if (SCENE_CONFIG.isMobile) {
         const link = document.getElementById('github_link');
-        link.setAttribute('href', 'https://github.com/Snokke/my-interactive-workspace');
+        link.setAttribute('href', PROFILE.github);
         link.click();
       } else {
-        window.open('https://github.com/Snokke/my-interactive-workspace', '_blank').focus();
+        window.open(PROFILE.github, '_blank').focus();
       }
     }
 
     if (partType === SOCIAL_NETWORK_LOGOS_PART_TYPE.LinkedinFront) {
       if (SCENE_CONFIG.isMobile) {
         const link = document.getElementById('linkedin_link');
-        link.setAttribute('href', 'https://www.linkedin.com/in/andriibabintsev/');
+        link.setAttribute('href', PROFILE.blog);
         link.click();
       } else {
-        window.open('https://www.linkedin.com/in/andriibabintsev/', '_blank').focus();
+        window.open(PROFILE.blog, '_blank').focus();
       }
     }
   }

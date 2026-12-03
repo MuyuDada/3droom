@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { size: 8.5in 11in; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 612pt; height: 792pt;
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    color: #1a1a1a;
+    -webkit-print-color-adjust: exact;
+  }
+  .page { position: relative; width: 612pt; height: 792pt; }
+  .abs { position: absolute; }
+
+  .name { left: 51pt; top: 74pt; font-size: 34pt; font-weight: 700; letter-spacing: -0.5pt; }
+  .name small { font-size: 22pt; font-weight: 400; color: #555; letter-spacing: 2pt; margin-left: 6pt; }
+  .role { left: 51pt; top: 114pt; font-size: 13pt; color: #444; }
+
+  .col-l { left: 51pt; width: 330pt; }
+  .col-r { left: 412pt; width: 155pt; }
+
+  h2 { font-size: 12pt; font-weight: 700; letter-spacing: 1.6pt; color: #111; }
+  h2 .en { color: #999; font-weight: 400; letter-spacing: 0.5pt; font-size: 9.5pt; margin-left: 4pt; }
+
+  p, li { font-size: 10pt; line-height: 16pt; color: #333; }
+  ul { list-style: none; }
+  li { position: relative; padding-left: 11pt; }
+  li::before { content: "·"; position: absolute; left: 2pt; color: #888; font-weight: 700; }
+
+  .kv { font-size: 10pt; line-height: 17pt; color: #333; }
+  .kv b { font-weight: 600; color: #111; display: inline-block; width: 34pt; }
+
+  .divider { left: 390pt; top: 60pt; width: 0.6pt; height: 358pt; background: #e0e0e0; }
+
+  .r-label { font-size: 10.5pt; font-weight: 700; color: #111; }
+  .r-item { font-size: 10pt; color: #333; }
+  .r-url { font-size: 10pt; color: #2563c9; }
+
+  .foot { left: 51pt; top: 726pt; width: 510pt; font-size: 9.5pt; color: #999; letter-spacing: 0.4pt; }
+  .foot-line { left: 51pt; top: 714pt; width: 510pt; height: 0.6pt; background: #e5e5e5; }
+
+  /* 底部 “OPEN PDF” 按钮区留白，图形由贴图叠加 */
+  .open-pdf-space { left: 216pt; top: 640pt; width: 180pt; height: 44pt; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="abs name">MuyuDada<small>牧屿</small></div>
+  <div class="abs role">前端开发 / 静态站点 · Astro · Svelte · TypeScript</div>
+
+  <div class="abs divider"></div>
+
+  <!-- 左栏 -->
+  <div class="abs col-l" style="top:186pt">
+    <h2>关于我<span class="en">ABOUT</span></h2>
+    <div style="height:10pt"></div>
+    <p>一个喜欢折腾的普通人。从路由器固件刷到博客主题，从一个小挂件抠到整个前端工程，折腾的范围一直在往外扩。</p>
+    <p>这个 3D 小屋也是其中一件：用 Three.js 把日常的桌面搬进浏览器，能拖椅子、开窗、放歌，也能玩一局小游戏。</p>
+  </div>
+
+  <div class="abs col-l" style="top:296pt">
+    <h2>在做的事<span class="en">NOW</span></h2>
+    <div style="height:10pt"></div>
+    <ul>
+      <li>Firefly 博客主题二次开发，以及一堆自研小组件</li>
+      <li>静态站点与前端工具链，能用配置解决的就不写重复代码</li>
+      <li>小工具：VGNKeyboardBattery、Smart-notes、widget</li>
+    </ul>
+  </div>
+
+  <div class="abs col-l" style="top:418pt">
+    <h2>技能<span class="en">SKILLS</span></h2>
+    <div style="height:10pt"></div>
+    <div class="kv"><b>语言</b>TypeScript / JavaScript / HTML / CSS，C++ 够用</div>
+    <div class="kv"><b>框架</b>Astro、Svelte 5、TailwindCSS</div>
+    <div class="kv"><b>环境</b>Node.js、pnpm、Git、GitHub Actions</div>
+    <div class="kv"><b>玩票</b>Docker、Cloudflare Workers / Pages、Vercel</div>
+  </div>
+
+  <div class="abs col-l" style="top:556pt">
+    <h2>关于生活<span class="en">LIFE</span></h2>
+    <div style="height:10pt"></div>
+    <ul>
+      <li>坐标河北，喜欢这里的天气和风景</li>
+      <li>ACG 爱好者，看番、听歌、偶尔打游戏</li>
+      <li>相信「把小事做好」比「做大事」更难，也更值得</li>
+    </ul>
+  </div>
+
+  <!-- 右栏：坐标与原版一致，保证纸面上三个点击区域仍能对上 -->
+  <div class="abs col-r" style="top:38pt">
+    <div class="r-label">Portfolio</div>
+    <div class="r-url" style="margin-top:4pt">muyudada.dpdns.org</div>
+
+    <div class="r-label" style="margin-top:18pt">Contact</div>
+    <div class="r-item" style="margin-top:4pt">muyu_dada@qq.com</div>
+    <div class="r-item" style="margin-top:3pt">github.com/MuyuDada</div>
+  </div>
+
+  <div class="abs col-r" style="top:160pt">
+    <div class="r-label">Links</div>
+    <div class="r-item" style="margin-top:6pt">gitee.com/muyudada</div>
+    <div class="r-item" style="margin-top:3pt">space.bilibili.com/349764263</div>
+  </div>
+
+  <div class="abs col-r" style="top:232pt">
+    <div class="r-label">Projects</div>
+    <div class="r-item" style="margin-top:6pt">firefly-yuan　博客本站</div>
+    <div class="r-item" style="margin-top:3pt">VGNKeyboardBattery</div>
+    <div class="r-item" style="margin-top:3pt">Smart-notes</div>
+    <div class="r-item" style="margin-top:3pt">widget</div>
+  </div>
+
+  <div class="abs open-pdf-space"></div>
+  <div class="abs foot-line"></div>
+  <div class="abs foot">永远相信美好的事情即将发生　·　muyudada.dpdns.org</div>
+
+</div>
+</body>
+</html>

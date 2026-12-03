@@ -38,19 +38,19 @@ export default class FloorLampDebugMenu extends RoomObjectDebugAbstract {
     }
 
     if (FLOOR_LAMP_CONFIG.lightState === LIGHT_STATE.Off) {
-      this._switchButton.title = 'Switch light on';
+      this._switchButton.title = '开灯';
     }
   }
 
   _init() {
     this._lightStateController = this._debugFolder.addInput(FLOOR_LAMP_CONFIG, 'debugLightState', {
-      label: 'Lamp state',
+      label: '灯状态',
       disabled: true,
     });
     this._lightStateController.customDisabled = true;
 
     this._lightPercentController = this._debugFolder.addInput(FLOOR_LAMP_CONFIG, 'lightPercent', {
-      label: 'Mix percent',
+      label: '混合比例',
       min: 0,
       max: 1,
     }).on('change', () => {
@@ -58,20 +58,20 @@ export default class FloorLampDebugMenu extends RoomObjectDebugAbstract {
     });
 
     this._switchButton = this._debugFolder.addButton({
-      title: 'Switch light off',
+      title: '关灯',
     }).on('click', () => this.events.post('switchLight'));
 
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(FLOOR_LAMP_CONFIG, 'switchDuration', {
-      label: 'Switch duration',
+      label: '切换时长',
       min: 0,
       max: 1000,
       format: (value) => `${Math.floor(value)}`,
     });
 
     const helpersController = this._debugFolder.addInput(FLOOR_LAMP_CONFIG, 'helpers', {
-      label: 'Light helpers',
+      label: '灯光辅助',
       disabled: SCENE_CONFIG.isMobile,
     }).on('change', () => {
       this.events.post('onHelpersChange');

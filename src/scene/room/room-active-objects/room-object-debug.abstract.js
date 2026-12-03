@@ -41,7 +41,7 @@ export default class RoomObjectDebugAbstract extends THREE.Group {
       child.disabled = true;
     });
 
-    this._debugFolder.title = `${this._folderLabel} (disabled)`;
+    this._debugFolder.title = `${this._folderLabel} （不可用）`;
   }
 
   openFolder() {
@@ -61,7 +61,7 @@ export default class RoomObjectDebugAbstract extends THREE.Group {
   }
 
   _initDebugFolder() {
-    const roomObjectsFolder = GUIHelper.getFolder('Active objects');
+    const roomObjectsFolder = GUIHelper.getFolder('可交互物件');
 
     const debugFolder = this._debugFolder = roomObjectsFolder.addFolder({
       title: this._folderLabel,
@@ -69,7 +69,7 @@ export default class RoomObjectDebugAbstract extends THREE.Group {
     });
 
     // debugFolder.addInput(ROOM_OBJECT_ENABLED_CONFIG, this._roomObjectType, {
-    //   label: 'Enabled',
+    //   label: '启用',
     // })
     //   .on('change', (enabled) => {
     //     if (enabled.value) {

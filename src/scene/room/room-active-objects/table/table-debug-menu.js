@@ -21,13 +21,13 @@ export default class TableDebugMenu extends RoomObjectDebugAbstract {
 
   _init() {
     this._stateController = this._debugFolder.addInput(this._currentTableState, 'value', {
-      label: 'State',
+      label: '状态',
       disabled: true,
     });
     this._stateController.customDisabled = true;
 
     this._debugFolder.addButton({
-      title: 'Change state',
+      title: '切换状态',
     }).on('click', () => {
       this.events.post('changeState');
     });
@@ -35,20 +35,20 @@ export default class TableDebugMenu extends RoomObjectDebugAbstract {
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(TABLE_CONFIG, 'handleRotationSpeed', {
-      label: 'Rotation speed',
+      label: '旋转速度',
       min: 1,
       max: 50,
     });
 
     this._debugFolder.addInput(TABLE_CONFIG, 'handleMaxRotations', {
-      label: 'Rotations',
+      label: '旋转圈数',
       min: 1,
       max: 20,
       step: 1,
     });
 
     this._debugFolder.addInput(TABLE_CONFIG, 'handle360RotationDeltaY', {
-      label: 'Uplift',
+      label: '抬升',
       min: 0.01,
       max: 0.5,
     });

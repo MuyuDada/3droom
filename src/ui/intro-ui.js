@@ -2,6 +2,7 @@ import { DisplayObject } from "black-engine";
 import Delayed from "../core/helpers/delayed-call";
 import { INTRO_CONFIG } from "../scene/room/intro/intro-config";
 import DEBUG_CONFIG from "../core/configs/debug-config";
+import PROFILE from "../core/configs/profile-config";
 
 export default class IntroUI extends DisplayObject {
   constructor() {
@@ -83,13 +84,13 @@ export default class IntroUI extends DisplayObject {
     introUI.appendChild(name);
 
     name.classList.add('intro-ui-element', 'developer-name');
-    name.innerHTML = 'ANDRII BABINTSEV';
+    name.innerHTML = PROFILE.nameIntro;
 
     const occupation = document.createElement('div');
     name.appendChild(occupation);
 
     occupation.classList.add('developer-occupation');
-    occupation.innerHTML = 'GAME DEVELOPER';
+    occupation.innerHTML = PROFILE.occupation;
   }
 
   _initShowIntroButton() {
@@ -110,7 +111,7 @@ export default class IntroUI extends DisplayObject {
     showIntroButton.appendChild(buttonText);
 
     buttonText.classList.add('show-intro-button-text');
-    buttonText.innerHTML = 'SHOW&nbsp;INTRO';
+    buttonText.innerHTML = '播放开场';
 
     showIntroButton.addEventListener('click', () => {
       this.post('onStartClick');
@@ -130,7 +131,7 @@ export default class IntroUI extends DisplayObject {
     enableMusicButton.appendChild(enableMusicText);
 
     enableMusicText.classList.add('enable-music-text');
-    enableMusicText.innerHTML = 'ENABLE MUSIC';
+    enableMusicText.innerHTML = '开启音乐';
 
     const checkbox = document.createElement('img');
     enableMusicButton.appendChild(checkbox);
@@ -156,7 +157,7 @@ export default class IntroUI extends DisplayObject {
     introUI.appendChild(skipButton);
 
     skipButton.classList.add('intro-ui-element', 'skip-button');
-    skipButton.innerHTML = 'SKIP INTRO';
+    skipButton.innerHTML = '跳过开场';
 
     skipButton.addEventListener('click', () => {
       this.post('onSkipClick');

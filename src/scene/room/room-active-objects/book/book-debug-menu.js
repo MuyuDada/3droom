@@ -33,7 +33,7 @@ export default class BookDebugMenu extends RoomObjectDebugAbstract {
   }
 
   onBookShow() {
-    this._showBookButton.title = 'Hide book';
+    this._showBookButton.title = '合上书';
   }
 
   onBookHide() {
@@ -97,13 +97,13 @@ export default class BookDebugMenu extends RoomObjectDebugAbstract {
 
   _init() {
     this._bookTypeController = this._debugFolder.addInput(this._currentBookName, 'value', {
-      label: 'Book name',
+      label: '书名',
       disabled: true,
     });
     this._bookTypeController.customDisabled = true;
 
     this._showBookButton = this._debugFolder.addButton({
-      title: 'Show book',
+      title: '打开书本',
     }).on('click', () => this.events.post('onShowBook'));
     this._showBookButton.customDisabled = true;
 
@@ -111,19 +111,19 @@ export default class BookDebugMenu extends RoomObjectDebugAbstract {
 
     this._currentPage = { value: `${this._currentPageValue + 1}-${this._currentPageValue + 2} / ${this._pagesCount}` };
     this._currentPageController = this._debugFolder.addInput(this._currentPage, 'value', {
-      label: 'Pages',
+      label: '页数',
       disabled: true,
     });
     this._currentPageController.customDisabled = true;
 
     this._nextPageButton = this._debugFolder.addButton({
-      title: 'Next page',
+      title: '下一页',
       disabled: true,
     }).on('click', () => this.events.post('onNextPageClick'));
     this._nextPageButton.customDisabled = true;
 
     this._previousPageButton = this._debugFolder.addButton({
-      title: 'Previous page',
+      title: '上一页',
       disabled: true,
     }).on('click', () => this.events.post('onPreviousPageClick'));
     this._previousPageButton.customDisabled = true;
@@ -131,7 +131,7 @@ export default class BookDebugMenu extends RoomObjectDebugAbstract {
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(BOOK_CONFIG.page, 'flipDuration', {
-      label: 'Flip duration',
+      label: '翻页时长',
       min: 200,
       max: 1500,
       format: (v) => `${Math.round((v / 1000) * 100) / 100}`,

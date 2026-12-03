@@ -35,7 +35,7 @@ export default class LockerDebugMenu extends RoomObjectDebugAbstract {
           ['4', '5', '6'],
         ][y][x],
       }),
-      label: 'Push case',
+      label: '弹出抽屉',
     }).on('click', (ev) => {
       const caseIndex = ev.index[0] + ev.index[1] * 3;
 
@@ -46,7 +46,7 @@ export default class LockerDebugMenu extends RoomObjectDebugAbstract {
 
     this._debugFolder.addBlade({
       view: 'list',
-      label: 'All cases animation',
+      label: '全部抽屉动画',
       options: [
         { text: 'Random animation', value: LOCKER_CASES_RANDOM_ANIMATIONS },
         { text: 'From top', value: LOCKER_CASES_ANIMATION_TYPE.FromTop },
@@ -60,19 +60,19 @@ export default class LockerDebugMenu extends RoomObjectDebugAbstract {
     });
 
     this._pushAllCasesButton = this._debugFolder.addButton({
-      title: 'Push all cases',
+      title: '全部推出抽屉',
     }).on('click', () => this.events.post('pushAllCases'));
 
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(LOCKER_CONFIG, 'caseMoveDistance', {
-      label: 'Move out distance',
+      label: '移出距离',
       min: 0.1,
       max: 1.3,
     }).on('change', () => this.events.post('changeCaseMoveDistance'));
 
     this._debugFolder.addInput(LOCKER_CONFIG, 'caseMoveSpeed', {
-      label: 'Case speed',
+      label: '抽屉速度',
       min: 0.5,
       max: 20,
     });

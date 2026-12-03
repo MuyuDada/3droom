@@ -7,7 +7,7 @@ import DEBUG_CONFIG from '../../configs/debug-config';
 export default class GUIHelper {
   constructor() {
     this.gui = new Pane({
-      title: 'Control panel',
+      title: '控制面板',
     });
 
     this.gui.hidden = true;

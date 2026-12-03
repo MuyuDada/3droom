@@ -1,12 +1,12 @@
-# My Interactive Workspace
+# 牧屿的 3D 小屋 · My Interactive Workspace
 
 <p align="center">
   <img src="https://github.com/Snokke/my-interactive-workspace/assets/36459180/3ef10ed6-2d94-4834-8ca4-d81df48f5fc1" />
 </p>
 
-**Live: [andriibabintsev.com](https://www.andriibabintsev.com/)**
+**Live: 待部署（原项目：[andriibabintsev.com](https://www.andriibabintsev.com/)）**
 
-In this project, I have created my workplace in 3D with numerous interactive objects. You can move the chair, open window, turn on the air conditioner, open book, play music, play the «Transfer it» game, and much more. Feel free to explore and interact with it!
+这是一个可以随手翻动的 3D 小屋：拖椅子、开窗、开空调、翻书、放音乐，还能玩一局「Transfer it」。项目 fork 自 [Snokke/my-interactive-workspace](https://github.com/Snokke/my-interactive-workspace)，个人信息已按本站内容替换，见下方「自定义」一节。
 
 ## Interactive objects
 
@@ -55,3 +55,27 @@ npm start
 # Build for production in the dist/ directory
 npm run build
 ```
+
+## 自定义（本站改动）
+
+这个仓库 fork 自 [Snokke/my-interactive-workspace](https://github.com/Snokke/my-interactive-workspace)，
+已按 [muyudada.dpdns.org](https://muyudada.dpdns.org/) 的内容替换了个人信息。
+
+**改个人信息只需要动一个文件：`src/core/configs/profile-config.js`**
+
+| 字段 | 作用 |
+| --- | --- |
+| `name` / `nameZh` | 名字 |
+| `nameIntro` / `occupation` | 开场动画里的名字和头衔 |
+| `blog` / `github` / `gitee` / `bilibili` / `email` | 各处链接 |
+| `cv` | 桌面上那张纸（PDF 放在 `public/pdf/`） |
+| `projects.*` | 显示器屏幕上的项目入口 |
+
+配套的静态资源需要自己替换（这些是烘焙进贴图或素材里的，改代码改不掉）：
+
+- `public/pdf/muyudada-about.pdf` —— 桌面纸张的内容
+- `public/favicon/favicon-muyu.webp` —— 站点图标
+- `public/video/games_showreel.mp4` —— 显示器里的 showreel 视频
+- `public/audio/music/*` —— 笔记本里的三首歌
+- `public/textures/baked-textures/` —— 储物柜里的“工作台照片”等烘焙贴图
+

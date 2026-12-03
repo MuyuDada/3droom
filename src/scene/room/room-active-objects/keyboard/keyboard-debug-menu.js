@@ -19,26 +19,26 @@ export default class KeyboardDebugMenu extends RoomObjectDebugAbstract {
 
   _init() {
     this._debugFolder.addInput(KEYBOARD_CONFIG, 'realKeyboardEnabled', {
-      label: 'Keyboard interaction',
+      label: '键盘互动',
     }).on('change', () => this.events.post('onChangeRealKeyboardEnabled'));
 
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(KEYBOARD_CONFIG.keys, 'highlightColor', {
-      label: 'Pointer over color',
+      label: '悬停颜色',
       view: 'color',
     });
 
     this._debugFolder.addSeparator();
 
     this._currentTypeController = this._debugFolder.addInput(KEYS_BACKLIGHT_CONFIG, 'currentType', {
-      label: 'Current backlight',
+      label: '当前灯效',
       disabled: true,
     });
     this._currentTypeController.customDisabled = true;
 
     this._debugFolder.addButton({
-      title: 'Change backlight type',
+      title: '切换灯效',
     }).on('click', () => this.events.post('onChangeBacklightType'));
 
     this._debugFolder.addSeparator();
@@ -47,7 +47,7 @@ export default class KeyboardDebugMenu extends RoomObjectDebugAbstract {
 
     this._debugFolder.addBlade({
       view: 'list',
-      label: 'Type',
+      label: '类型',
       options: [
         { text: 'From left to right', value: KEYS_BACKLIGHT_TYPE.FromLeftToRight },
         { text: 'From top to bottom', value: KEYS_BACKLIGHT_TYPE.FromTopToBottom },
@@ -65,7 +65,7 @@ export default class KeyboardDebugMenu extends RoomObjectDebugAbstract {
     });
 
     this._debugFolder.addButton({
-      title: 'Set selected backlight type',
+      title: '应用选中灯效',
     }).on('click', () => this.events.post('onSetBacklightType', selectedBacklightType));
   }
 }

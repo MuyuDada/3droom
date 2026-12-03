@@ -21,7 +21,7 @@ export default class AirConditionerDebugMenu extends RoomObjectDebugAbstract {
     this._powerStateController.refresh();
 
     if (AIR_CONDITIONER_CONFIG.powerState === AIR_CONDITIONER_STATE.PowerOn) {
-      this._powerButton.title = 'Turn off';
+      this._powerButton.title = '关闭';
     } else {
       this._powerButton.title = 'Turn on';
     }
@@ -66,37 +66,37 @@ export default class AirConditionerDebugMenu extends RoomObjectDebugAbstract {
 
   _init() {
     this._powerStateController = this._debugFolder.addInput(AIR_CONDITIONER_CONFIG, 'powerState', {
-      label: 'Power state',
+      label: '电源状态',
       disabled: true,
     });
     this._powerStateController.customDisabled = true;
 
     this._powerButton = this._debugFolder.addButton({
-      title: 'Turn on',
+      title: '打开',
     }).on('click', () => this.events.post('turnOnOff'));
 
     this._debugFolder.addSeparator();
 
     const roomTemperature = { value: `${AIR_CONDITIONER_CONFIG.temperature.room} °C` };
     const roomTemperatureController = this._debugFolder.addInput(roomTemperature, 'value', {
-      label: 'Room',
+      label: '房间',
       disabled: true,
     });
     roomTemperatureController.customDisabled = true;
 
     this._targetTemperature = { value: `${AIR_CONDITIONER_CONFIG.temperature.current} °C` };
     this._targetTemperatureController = this._debugFolder.addInput(this._targetTemperature, 'value', {
-      label: 'Target',
+      label: '目标',
       disabled: true,
     });
     this._targetTemperatureController.customDisabled = true;
 
     this._increaseTemperatureButton = this._debugFolder.addButton({
-      title: 'Increase temperature',
+      title: '升高温度',
     }).on('click', () => this.events.post('increaseTemperature'));
 
     this._decreaseTemperatureButton = this._debugFolder.addButton({
-      title: 'Decrease temperature',
+      title: '降低温度',
     }).on('click', () => this.events.post('decreaseTemperature'));
   }
 }

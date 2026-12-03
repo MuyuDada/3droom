@@ -42,7 +42,7 @@ export default class CV extends RoomObjectAbstract {
     }
 
     if (type === CV_PART_TYPE.LinkedIn) {
-      this._onLinkClick(CV_CONFIG.links.linkedIn);
+      this._onLinkClick(CV_CONFIG.links.github);
     }
 
     if (type === CV_PART_TYPE.EMail) {

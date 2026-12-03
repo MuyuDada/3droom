@@ -30,7 +30,7 @@ export default class LaptopDebugMenu extends RoomObjectDebugAbstract {
   }
 
   updateLaptopButtonTitle() {
-    this._openLaptopButton.title = LAPTOP_CONFIG.positionType === LAPTOP_POSITION_STATE.Opened ? 'Close laptop' : 'Open laptop';
+    this._openLaptopButton.title = LAPTOP_CONFIG.positionType === LAPTOP_POSITION_STATE.Opened ? 'Close laptop' : '打开笔记本';
   }
 
   updateTopPanelState() {
@@ -85,25 +85,25 @@ export default class LaptopDebugMenu extends RoomObjectDebugAbstract {
 
   _initLaptopDebug() {
     this._topPanelStateController = this._debugFolder.addInput(LAPTOP_CONFIG, 'state', {
-      label: 'Panel state',
+      label: '面板状态',
       disabled: true,
     });
     this._topPanelStateController.customDisabled = true;
 
     this._openLaptopButton = this._debugFolder.addButton({
-      title: 'Close laptop',
+      title: '合上笔记本',
     }).on('click', () => this.events.post('openLaptop'));
 
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(LAPTOP_CONFIG, 'rotationSpeed', {
-      label: 'Open speed',
+      label: '开启速度',
       min: 1,
       max: 100,
     });
 
     this._debugFolder.addInput(LAPTOP_CONFIG, 'maxOpenAngle', {
-      label: 'Open angle',
+      label: '开启角度',
       min: 1,
       max: 150,
     });
@@ -111,7 +111,7 @@ export default class LaptopDebugMenu extends RoomObjectDebugAbstract {
     this._debugFolder.addSeparator();
 
     this._mountAngleController = this._debugFolder.addInput(LAPTOP_MOUNT_CONFIG, 'angle', {
-      label: 'Mount angle',
+      label: '安装角度',
       min: 0,
       max: 35,
     }).on('change', () => this.events.post('mountAngleChanged'));
@@ -121,13 +121,13 @@ export default class LaptopDebugMenu extends RoomObjectDebugAbstract {
 
   _initMusicDebug() {
     this._musicTypeController = this._debugFolder.addInput(this._currentMusicName, 'value', {
-      label: 'Music name',
+      label: '曲名',
       disabled: true,
     });
     this._musicTypeController.customDisabled = true;
 
     this._musicTimeController = this._debugFolder.addInput(this._musicCurrentTime, 'value', {
-      label: 'Time',
+      label: '进度',
       min: 0,
       max: this._currentMusicDuration,
       disabled: true,
@@ -150,7 +150,7 @@ export default class LaptopDebugMenu extends RoomObjectDebugAbstract {
 
     this._debugFolder.addBlade({
       view: 'list',
-      label: 'Music',
+      label: '音乐',
       options: [
         { text: songsName[songGiorgio], value: songGiorgio },
         { text: songsName[songComeAndGetYourLove], value: songComeAndGetYourLove },
@@ -162,11 +162,11 @@ export default class LaptopDebugMenu extends RoomObjectDebugAbstract {
     });
 
     this._debugFolder.addButton({
-      title: 'Play music',
+      title: '播放音乐',
     }).on('click', () => this.events.post('playMusic', selectedMusicType));
 
     this._debugFolder.addButton({
-      title: 'Stop music',
+      title: '停止音乐',
     }).on('click', () => this.events.post('stopMusic'));
   }
 

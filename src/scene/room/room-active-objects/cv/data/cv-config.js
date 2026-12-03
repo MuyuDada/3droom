@@ -1,17 +1,21 @@
+import PROFILE from '../../../../../core/configs/profile-config';
+
 const CV_CONFIG = {
   width: 210,
   height: 297,
   resolution: 3,
-  fileName: 'andrii-babintsev-cv.pdf',
+  // cv.js 会拼成 /pdf/<fileName>，所以这里只取文件名
+  fileName: PROFILE.cv.split('/').pop(),
   page: {
     scale: 0.345,
     offsetX: 0,
     offsetY: 3,
   },
+  // 纸面上三个可点击区域的跳转目标
   links: {
-    linkedIn: 'https://www.linkedin.com/in/andriibabintsev/',
-    email: 'mailto:andrii.babintsev@gmail.com',
-    pdf: 'https://www.andriibabintsev.com/pdf/andrii-babintsev-cv.pdf',
+    github: PROFILE.github,
+    email: PROFILE.emailHref,
+    pdf: PROFILE.cv,
   }
 }
 

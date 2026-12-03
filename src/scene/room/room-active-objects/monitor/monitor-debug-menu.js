@@ -26,7 +26,7 @@ export default class MonitorDebugMenu extends RoomObjectDebugAbstract {
 
   updateShowreelButton(videoPlaying) {
     if (videoPlaying) {
-      this._playShowreelButton.title = 'Stop Showreel video';
+      this._playShowreelButton.title = '停止宣传片';
     } else {
       this._playShowreelButton.title = 'Play Showreel video';
     }
@@ -34,7 +34,7 @@ export default class MonitorDebugMenu extends RoomObjectDebugAbstract {
 
   updateGameButton(gameActive) {
     if (gameActive) {
-      this._showGameButton.title = 'Stop game: «Transfer It»';
+      this._showGameButton.title = '结束游戏：«Transfer It»';
     } else {
       this._showGameButton.title = 'Start game: «Transfer It»';
     }
@@ -58,17 +58,17 @@ export default class MonitorDebugMenu extends RoomObjectDebugAbstract {
 
   _init() {
     this._playShowreelButton = this._debugFolder.addButton({
-      title: 'Play Showreel video',
+      title: '播放宣传片',
     }).on('click', () => this.events.post('onPlayShowreelVideo'));
 
     this._showGameButton = this._debugFolder.addButton({
-      title: 'Start game: «Transfer It»',
+      title: '开始游戏：«Transfer It»',
     }).on('click', () => this.events.post('onShowGame'));
 
     this._debugFolder.addSeparator();
 
     this._positionController = this._debugFolder.addInput(MONITOR_CONFIG, 'positionZ', {
-      label: 'Position z',
+      label: 'Z 轴位置',
       min: MONITOR_CONFIG.minZ,
       max: MONITOR_CONFIG.maxZ,
     }).on('change', (position) => {
@@ -76,7 +76,7 @@ export default class MonitorDebugMenu extends RoomObjectDebugAbstract {
     });
 
     this._arm01AngleController = this._debugFolder.addInput(MONITOR_ARM_MOUNT_CONFIG.arm01, 'angle', {
-      label: 'Bottom arm angle',
+      label: '下臂角度',
       min: 0,
       max: 180,
       disabled: true,
@@ -84,7 +84,7 @@ export default class MonitorDebugMenu extends RoomObjectDebugAbstract {
     this._arm01AngleController.customDisabled = true;
 
     this._arm02AngleController = this._debugFolder.addInput(MONITOR_ARM_MOUNT_CONFIG.arm02, 'angle', {
-      label: 'Top arm angle',
+      label: '上臂角度',
       min: -180,
       max: 0,
       disabled: true,

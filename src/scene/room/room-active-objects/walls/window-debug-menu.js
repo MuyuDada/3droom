@@ -68,14 +68,14 @@ export default class WindowDebugMenu extends RoomObjectDebugAbstract {
 
   _init() {
     this._openTypeController = this._debugFolder.addInput(this._windowOpenType, 'value', {
-      label: 'Open type',
+      label: '开启方式',
       disabled: true,
     });
     this._openTypeController.customDisabled = true;
 
     this._activeOpenType = this._debugFolder.addBlade({
       view: 'list',
-      label: 'Active type',
+      label: '活动类型',
       options: [
         { text: 'Both', value: WINDOW_OPEN_TYPE_BOTH },
         { text: 'Horizontally', value: WINDOW_OPEN_TYPE.Horizontally },
@@ -89,13 +89,13 @@ export default class WindowDebugMenu extends RoomObjectDebugAbstract {
     this._debugFolder.addSeparator();
 
     this._stateController = this._debugFolder.addInput(this._windowState, 'value', {
-      label: 'State',
+      label: '状态',
       disabled: true,
     });
     this._stateController.customDisabled = true;
 
     this._debugFolder.addButton({
-      title: 'Change state',
+      title: '切换状态',
     }).on('click', () => {
       this.events.post('changeState');
     });
@@ -103,25 +103,25 @@ export default class WindowDebugMenu extends RoomObjectDebugAbstract {
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(WINDOW_CONFIG, 'handleRotationSpeed', {
-      label: 'Handle speed',
+      label: '把手速度',
       min: 1,
       max: 15,
     });
 
     this._debugFolder.addInput(WINDOW_CONFIG, 'windowRotationSpeed', {
-      label: 'Window speed',
+      label: '开窗速度',
       min: 5,
       max: 100,
     });
 
     this._debugFolder.addInput(WINDOW_CONFIG.openTypes[WINDOW_OPEN_TYPE.Horizontally], 'openAngle', {
-      label: 'Horizontal open angle',
+      label: '水平开启角度',
       min: 1,
       max: 90,
     });
 
     this._debugFolder.addInput(WINDOW_CONFIG.openTypes[WINDOW_OPEN_TYPE.Vertically], 'openAngle', {
-      label: 'Vertical open angle',
+      label: '垂直开启角度',
       min: 1,
       max: 90,
     });

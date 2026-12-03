@@ -43,19 +43,19 @@ export default class MouseDebugMenu extends RoomObjectDebugAbstract {
 
   _init() {
     this._debugFolder.addButton({
-      title: 'Left key click',
+      title: '左键点击',
     }).on('click', () => this.events.post('onLeftKeyClick'));
 
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(MOUSE_CONFIG.movingArea, 'showDebugPlane', {
-      label: 'Show area',
+      label: '显示区域',
     }).on('change', (showDebugPlane) => {
       this._areaPlane.visible = showDebugPlane.value;
     });
 
     this._debugFolder.addInput(MOUSE_CONFIG.movingArea, 'width', {
-      label: 'Area width',
+      label: '区域宽度',
       min: 0.1,
       max: 5,
     }).on('change', () => {
@@ -63,7 +63,7 @@ export default class MouseDebugMenu extends RoomObjectDebugAbstract {
     });
 
     this._debugFolder.addInput(MOUSE_CONFIG.movingArea, 'height', {
-      label: 'Area height',
+      label: '区域高度',
       min: 0.1,
       max: 5,
     }).on('change', () => {
@@ -73,7 +73,7 @@ export default class MouseDebugMenu extends RoomObjectDebugAbstract {
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(MOUSE_AREA_BORDER_CONFIG, 'distanceToShow', {
-      label: 'Distance to border',
+      label: '距边界距离',
       min: 0.01,
       max: 1,
     }).on('change', () => {
@@ -81,7 +81,7 @@ export default class MouseDebugMenu extends RoomObjectDebugAbstract {
     });
 
     this._debugFolder.addInput(MOUSE_AREA_BORDER_CONFIG, 'color', {
-      label: 'Border color',
+      label: '描边颜色',
       view: 'color',
     }).on('change', () => {
       this.events.post('onBorderColorUpdated');
@@ -90,13 +90,13 @@ export default class MouseDebugMenu extends RoomObjectDebugAbstract {
     this._debugFolder.addSeparator();
 
     this._debugFolder.addInput(CURSOR_CONFIG, 'sensitivity', {
-      label: 'Cursor sensitivity',
+      label: '光标灵敏度',
       min: 0.1,
       max: 10,
     });
 
     this._debugFolder.addInput(CURSOR_CONFIG.view, 'scale', {
-      label: 'Cursor scale',
+      label: '光标大小',
       min: 0.5,
       max: 5,
     }).on('change', () => {
@@ -106,7 +106,7 @@ export default class MouseDebugMenu extends RoomObjectDebugAbstract {
     this._debugFolder.addSeparator();
 
     this._positionController = this._debugFolder.addInput(MOUSE_CONFIG, 'position', {
-      label: 'Current position',
+      label: '当前位置',
       picker: 'inline',
       expanded: true,
       x: { min: -1, max: 1 },
