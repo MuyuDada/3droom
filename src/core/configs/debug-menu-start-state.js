@@ -1,7 +1,8 @@
 import { ROOM_OBJECT_TYPE } from "../../scene/room/data/room-config";
 
 const DEBUG_MENU_START_STATE = {
-  ControlPanel: true,
+  // 默认收起，只留一条标题栏，避免一进页面就抢视觉
+  ControlPanel: false,
     Settings: false,
       General: false,
       Sound: false,
