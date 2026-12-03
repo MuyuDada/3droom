@@ -7,6 +7,7 @@ import { PositionalAudioHelper } from 'three/addons/helpers/PositionalAudioHelpe
 import SoundParticles from './sound-particles/sound-particles';
 import { MUSIC_TYPE } from '../laptop/data/laptop-data';
 import { MUSIC_CONFIG } from '../laptop/data/laptop-config';
+import { getOnlineTrack, onOnlineMusicReady } from '../../../../core/music/online-music';
 import { SOUNDS_CONFIG } from '../../data/sounds-config';
 import Materials from '../../../../core/materials';
 
@@ -319,6 +320,11 @@ export default class Speakers extends RoomObjectAbstract {
     Loader.events.on('onAudioLoaded', () => {
       this._setCurrentMusic(this._currentMusicType);
     });
+
+    // 在线歌单就绪后，把当前音轨换成在线版本
+    onOnlineMusicReady(() => {
+      this._setCurrentMusic(this._currentMusicType);
+    });
   }
 
   _initSignals() {
@@ -351,7 +357,10 @@ export default class Speakers extends RoomObjectAbstract {
   _setCurrentMusic(musicType) {
     this._currentMusicType = musicType;
     const musicName = MUSIC_CONFIG[this._currentMusicType].fileName;
-    this._music.setBuffer(Loader.assets[musicName]);
+    // 在线音轨优先，取不到时退回本地 mp3
+    const onlineTrack = getOnlineTrack(this._currentMusicType);
+    const onlineBuffer = onlineTrack && onlineTrack.buffer;
+    this._music.setBuffer(onlineBuffer || Loader.assets[musicName]);
 
     this.events.post('onMusicChanged', this._currentMusicType, this._music.buffer.duration);
     this.events.post('updateCurrentSongTime', this._audioCurrentTime);

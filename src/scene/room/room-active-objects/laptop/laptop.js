@@ -3,7 +3,7 @@ import { TWEEN } from '/node_modules/three/examples/jsm/libs/tween.module.min.js
 import RoomObjectAbstract from '../room-object.abstract';
 import { MONITOR_TYPE } from '../../data/room-config';
 import { LAPTOP_MOUNT_PARTS, LAPTOP_PARTS, LAPTOP_PART_TYPE, LAPTOP_POSITION_STATE, LAPTOP_SCREEN_MUSIC_PARTS, LAPTOP_STATE, MUSIC_ORDER } from './data/laptop-data';
-import { LAPTOP_CONFIG, LAPTOP_MOUNT_CONFIG, LAPTOP_SCREEN_MUSIC_CONFIG } from './data/laptop-config';
+import { LAPTOP_CONFIG, LAPTOP_MOUNT_CONFIG, LAPTOP_SCREEN_MUSIC_CONFIG, MUSIC_CONFIG } from './data/laptop-config';
 import { HELP_ARROW_TYPE } from '../../shared/help-arrows/help-arrows-config';
 import HelpArrows from '../../shared/help-arrows/help-arrows';
 import Loader from '../../../../core/loader';
@@ -16,6 +16,8 @@ import Materials from '../../../../core/materials';
 import SCENE_CONFIG from '../../../../core/configs/scene-config';
 import mixTexturesVertexShader from '../../shared/mix-three-textures-shaders/mix-three-textures-vertex.glsl';
 import mixTexturesFragmentShader from '../../shared/mix-three-textures-shaders/mix-three-textures-fragment.glsl';
+import LaptopMusicUI from './data/laptop-music-ui';
+import { getOnlineTrackList, loadOnlineMusic, onOnlineMusicReady } from '../../../../core/music/online-music';
 
 export default class Laptop extends RoomObjectAbstract {
   constructor(meshesGroup, roomObjectType, audioListener) {
@@ -243,9 +245,14 @@ export default class Laptop extends RoomObjectAbstract {
 
   updateCurrentSongTime(time) {
     this._debugMenu.updateCurrentSongTime(time);
+
+    if (this._musicUI) {
+      this._musicUI.setProgress(time, this._currentDuration);
+    }
   }
 
   onDebugMusicChanged(musicType, musicDuration) {
+    this._currentDuration = musicDuration;
     this._debugMenu.updateDuration(musicDuration);
     this._debugMenu.setCurrentSong(musicType);
   }
@@ -396,8 +403,21 @@ export default class Laptop extends RoomObjectAbstract {
     }
 
     this._currentMusicIndex = this._getCurrentMusicIndex(partType);
+    this._updateMusicUIState(partType);
     const signalName = LAPTOP_SCREEN_MUSIC_CONFIG.buttons[partType].signalName;
     this.events.post(signalName);
+  }
+
+  _updateMusicUIState(partType) {
+    if (!this._musicUI) {
+      return;
+    }
+
+    if (LAPTOP_CONFIG.currentMusicType) {
+      this._musicUI.setCurrent(LAPTOP_SCREEN_MUSIC_PARTS.indexOf(partType), true);
+    } else {
+      this._musicUI.setCurrent(-1, false);
+    }
   }
 
   _getCurrentMusicIndex(partType) {
@@ -463,9 +483,40 @@ export default class Laptop extends RoomObjectAbstract {
     this._addPartsToScene();
     this._initScreenTexture();
     this._initButtonsWithSparkles();
+    this._initMusicUI();
     this._initHelpArrows();
     this._initDebugMenu();
     this._initSignals();
+  }
+
+  /** 屏幕上的在线音乐播放器界面 */
+  _initMusicUI() {
+    const musicUI = this._musicUI = new LaptopMusicUI();
+    const screen = this._parts[LAPTOP_PART_TYPE.LaptopScreen];
+
+    if (screen && screen.material) {
+      screen.material.map = musicUI.screenTexture;
+      screen.material.needsUpdate = true;
+    }
+
+    const slotTypes = LAPTOP_SCREEN_MUSIC_PARTS.map(
+      (partType) => LAPTOP_SCREEN_MUSIC_CONFIG.buttons[partType].musicType,
+    );
+
+    const localTracks = slotTypes.map((musicType) => ({
+      name: MUSIC_CONFIG[musicType].song,
+      artist: MUSIC_CONFIG[musicType].artist,
+      duration: 0,
+    }));
+
+    onOnlineMusicReady(() => {
+      const onlineTracks = getOnlineTrackList(slotTypes);
+      musicUI.setTracks(onlineTracks.map((track, index) => track || localTracks[index]));
+      musicUI.applyRowTextures();
+      LAPTOP_SCREEN_MUSIC_PARTS.forEach((partType) => this._setPartTexturePause(partType));
+    });
+
+    loadOnlineMusic(slotTypes);
   }
 
   _addMaterials() {

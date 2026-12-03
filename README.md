@@ -71,6 +71,11 @@ npm run build
 | `cv` | 桌面上那张纸（PDF 放在 `public/pdf/`） |
 | `projects.*` | 显示器屏幕上的项目入口 |
 
+笔记本屏幕是一个**能联网播放的音乐播放器**：启动时从博客同款 Meting 接口拉歌单
+（`src/core/music/meting-config.js` 里可换歌单/平台），把前 3 首解码进 Web Audio，
+点歌单里的三行即可播放，屏幕上的封面、歌名、歌手、进度条都是运行时用 canvas 画的。
+接口或解码失败时会自动退回 `public/audio/music/` 里的本地 mp3，不会白屏。
+
 两块屏幕的内容都已按 [muyudada.dpdns.org](https://muyudada.dpdns.org/) 重做：
 显示器是博客横幅壁纸 + 六个博客页面缩略图（视频 / 小游戏 / 文章 / 项目 / 相册 / 关于），
 笔记本是博客风格的音乐播放器。贴图尺寸必须保持不变（显示器 922x518、图标 128x128、
